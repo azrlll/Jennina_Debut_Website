@@ -63,10 +63,14 @@
       revealedScene.setAttribute('aria-hidden', 'false');
       isOpen = true;
       isOpening = false;
+      playBackgroundMusic();
       announce("Jennina's 18th Birthday invitation is now displayed.");
       btnReplay.focus();
       return;
     }
+
+    // Play background music (Young and Beautiful by Lana Del Rey)
+    playBackgroundMusic();
 
     // Step 1: Start unrolling and curtain parting
     body.classList.add('scroll-opening');
@@ -94,6 +98,9 @@
    */
   function closeInvitation() {
     if (isOpening || !isOpen) return;
+
+    // Pause background music when scroll is rolled up
+    pauseBackgroundMusic();
 
     if (prefersReducedMotion) {
       body.classList.remove('invitation-open');
@@ -447,13 +454,13 @@
         'Jeremy Isipin',
         'Lerizel Martos',
         'Mae Castillejos',
-        'Jessica De Jesus',
+        'Kashmire Clemente',
         'Amber Castillano',
         'Amber Timbang',
         'Earl Ricofuerto',
         'Aeyesha Ygrubay',
         'Franzchesca Ramiscal',
-        'Kashmire Clemente',
+        'Jessica De Jesus',
         'Regine Magallanes',
         'Josie Caoile',
         'Ma. Shaina Uy',
@@ -661,11 +668,11 @@
       title: 'For the 18th Roses',
       role: "Formal Men's Royal Attire Inspiration",
       colors: [
-        { name: 'Navy Blue', hex: '#142247', isLight: false },
-        { name: 'Black', hex: '#010101', isLight: false },
-        { name: 'White (Inner)', hex: '#FDFDFD', isLight: true, note: 'Inner Shirt' },
-        { name: 'Brown', hex: '#4A2711', isLight: false },
-        { name: 'Dark Grey', hex: '#6C6D72', isLight: false }
+        { name: 'Navy Blue', hex: '#142247', isLight: false, matches: [0] },
+        { name: 'Black', hex: '#010101', isLight: false, matches: [2, 4] },
+        { name: 'White (Inner)', hex: '#FDFDFD', isLight: true, note: 'Inner Shirt', matches: [0, 2, 3] },
+        { name: 'Brown', hex: '#4A2711', isLight: false, matches: [3] },
+        { name: 'Dark Grey', hex: '#6C6D72', isLight: false, matches: [1] }
       ],
       outfits: [
         { src: 'assets/attire/attire-men-1.png', alt: "Men's Formal Royal Tuxedo Inspiration 1" },
@@ -683,13 +690,13 @@
       role: "Women's Elegant Modern Royal Formalwear & Gowns",
       // Configurable palette: allows toggling colors or adding new ones
       colors: [
-        { name: 'Ivory', hex: '#FFF5DC', isLight: true, enabled: true },
-        { name: 'Khaki', hex: '#C6B69C', isLight: true, enabled: true },
-        { name: 'Plum', hex: '#58233E', isLight: false, enabled: true },
-        { name: 'Brown', hex: '#361F11', isLight: false, enabled: true },
-        { name: 'Rust', hex: '#BE4B0C', isLight: false, enabled: true },
+        { name: 'Ivory', hex: '#FFF5DC', isLight: true, enabled: true, matches: [1, 4] },
+        { name: 'Khaki', hex: '#C6B69C', isLight: true, enabled: true, matches: [0] },
+        { name: 'Plum', hex: '#58233E', isLight: false, enabled: true, matches: [5] },
+        { name: 'Brown', hex: '#361F11', isLight: false, enabled: true, matches: [4] },
+        { name: 'Rust', hex: '#BE4B0C', isLight: false, enabled: true, matches: [3] },
         // Mustard Yellow included from PDF reference; configurable via enabled flag
-        { name: 'Mustard Yellow', hex: '#E3AF01', isLight: false, enabled: true, note: 'PDF Reference Palette' }
+        { name: 'Mustard Yellow', hex: '#E3AF01', isLight: false, enabled: true, note: 'PDF Reference Palette', matches: [2] }
       ],
       outfits: [
         { src: 'assets/attire/attire-women-1.png', alt: "Women's Royal Formal Gown Inspiration 1" },
@@ -703,12 +710,17 @@
   };
 
   /**
-   * Dynamically Populate Royal Attire Swatches & Gallery Cards
+   * Dynamically Populate Royal Attire Swatches & Gallery Cards with Interactive Color Selection
    */
   function populateAttireSection() {
     for (const [key, config] of Object.entries(ATTIRE_CONFIG)) {
-      // 1. Populate Swatches
       const swatchesBox = document.getElementById(config.swatchesContainerId);
+      const galleryBox = document.getElementById(config.galleryContainerId);
+
+      // Independent active color selection state for this subpart
+      let activeColor = null;
+
+      // 1. Populate Swatches
       if (swatchesBox) {
         swatchesBox.innerHTML = '';
         const swatchesFrag = document.createDocumentFragment();
@@ -717,7 +729,9 @@
           if (col.enabled !== false) {
             const swatchEl = document.createElement('div');
             swatchEl.className = 'color-swatch-item';
-            swatchEl.setAttribute('role', 'listitem');
+            swatchEl.setAttribute('role', 'button');
+            swatchEl.setAttribute('aria-pressed', 'false');
+            swatchEl.setAttribute('aria-label', `Color palette option: ${col.name}`);
             swatchEl.setAttribute('title', `${col.name} (${col.hex})`);
             swatchEl.setAttribute('tabindex', '0');
 
@@ -734,6 +748,20 @@
 
             swatchEl.appendChild(circle);
             swatchEl.appendChild(label);
+
+            // Handler for color selection
+            const handleSelect = (e) => {
+              if (e) e.preventDefault();
+              applyColorFilter(col, swatchEl);
+            };
+
+            swatchEl.addEventListener('click', handleSelect);
+            swatchEl.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                handleSelect(e);
+              }
+            });
+
             swatchesFrag.appendChild(swatchEl);
           }
         });
@@ -742,14 +770,14 @@
       }
 
       // 2. Populate Outfits Gallery
-      const galleryBox = document.getElementById(config.galleryContainerId);
       if (galleryBox) {
         galleryBox.innerHTML = '';
         const galleryFrag = document.createDocumentFragment();
 
-        config.outfits.forEach(outfit => {
+        config.outfits.forEach((outfit, index) => {
           const cardEl = document.createElement('div');
           cardEl.className = 'attire-photo-card';
+          cardEl.dataset.outfitIndex = index;
 
           const frameEl = document.createElement('div');
           frameEl.className = 'photo-frame-inner';
@@ -766,6 +794,64 @@
         });
 
         galleryBox.appendChild(galleryFrag);
+      }
+
+      // 3. Independent Color Filter Logic for this Subpart
+      function applyColorFilter(colorObj, clickedSwatchEl) {
+        if (!swatchesBox || !galleryBox) return;
+
+        const allSwatches = swatchesBox.querySelectorAll('.color-swatch-item');
+        const allCards = galleryBox.querySelectorAll('.attire-photo-card');
+
+        // Toggle off if already selected
+        if (activeColor === colorObj.name) {
+          activeColor = null;
+          allSwatches.forEach(sw => {
+            sw.classList.remove('swatch-selected');
+            sw.setAttribute('aria-pressed', 'false');
+          });
+          galleryBox.classList.remove('has-active-filter');
+          allCards.forEach(card => {
+            card.classList.remove('card-highlighted', 'card-dimmed');
+          });
+          return;
+        }
+
+        const matches = Array.isArray(colorObj.matches) ? colorObj.matches : [];
+
+        // If a color does not have a matching outfit image, keep images unchanged and do not show an incorrect match
+        if (matches.length === 0) {
+          activeColor = colorObj.name;
+          allSwatches.forEach(sw => {
+            const isCurrent = (sw === clickedSwatchEl);
+            sw.classList.toggle('swatch-selected', isCurrent);
+            sw.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+          });
+          galleryBox.classList.remove('has-active-filter');
+          allCards.forEach(card => {
+            card.classList.remove('card-highlighted', 'card-dimmed');
+          });
+          return;
+        }
+
+        // Apply highlight and dimming
+        activeColor = colorObj.name;
+        allSwatches.forEach(sw => {
+          const isCurrent = (sw === clickedSwatchEl);
+          sw.classList.toggle('swatch-selected', isCurrent);
+          sw.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+        });
+
+        galleryBox.classList.add('has-active-filter');
+        allCards.forEach((card, idx) => {
+          if (matches.includes(idx)) {
+            card.classList.add('card-highlighted');
+            card.classList.remove('card-dimmed');
+          } else {
+            card.classList.remove('card-highlighted');
+            card.classList.add('card-dimmed');
+          }
+        });
       }
     }
   }
@@ -932,6 +1018,122 @@
     initRsvpIntegration(ziteUrl, messengerUrl);
   };
 
+  /* ------------------------------------------------------------------------
+     PHASE 6: ROYAL BACKGROUND MUSIC CONTROLLER
+     Track: "Young and Beautiful" by Lana Del Rey
+     Path: assets/audio/young-and-beautiful.mp3
+     ------------------------------------------------------------------------ */
+  const bgMusic = document.getElementById('bgMusic');
+  const musicToggleBtn = document.getElementById('musicToggleBtn');
+  let isMusicPlaying = false;
+  let userManuallyPaused = false;
+
+  function initBackgroundMusic() {
+    if (!bgMusic || !musicToggleBtn) return;
+
+    // Set default volume to 30% and ensure continuous looping while invitation is open
+    bgMusic.volume = 0.30;
+    bgMusic.loop = true;
+
+    // Synchronize button UI with audio element state
+    bgMusic.addEventListener('play', () => {
+      isMusicPlaying = true;
+      updateMusicButtonUI(true);
+    });
+
+    bgMusic.addEventListener('pause', () => {
+      isMusicPlaying = false;
+      updateMusicButtonUI(false);
+    });
+
+    bgMusic.addEventListener('ended', () => {
+      if (isOpen && !userManuallyPaused) {
+        bgMusic.play().catch(() => {});
+      }
+    });
+
+    bgMusic.addEventListener('error', () => {
+      isMusicPlaying = false;
+      updateMusicButtonUI(false);
+      console.info('[Royal Music] "assets/audio/young-and-beautiful.mp3" is not yet present on disk. The music controller is ready for when the user provides the audio file.');
+    });
+
+    // Toggle button click & keyboard handlers
+    musicToggleBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      toggleBackgroundMusic();
+    });
+
+    musicToggleBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleBackgroundMusic();
+      }
+    });
+  }
+
+  function playBackgroundMusic() {
+    if (!bgMusic || userManuallyPaused) return;
+    bgMusic.volume = 0.30;
+
+    const playPromise = bgMusic.play();
+    if (playPromise !== undefined) {
+      playPromise.then(() => {
+        isMusicPlaying = true;
+        updateMusicButtonUI(true);
+      }).catch((err) => {
+        isMusicPlaying = false;
+        updateMusicButtonUI(false);
+
+        // If autoplay blocked by browser policy, unlock on next visitor interaction
+        if (err && err.name === 'NotAllowedError') {
+          const unlock = () => {
+            if (!userManuallyPaused && isOpen) {
+              bgMusic.play().catch(() => {});
+            }
+            window.removeEventListener('click', unlock, true);
+            window.removeEventListener('touchstart', unlock, true);
+          };
+          window.addEventListener('click', unlock, { once: true, capture: true });
+          window.addEventListener('touchstart', unlock, { once: true, capture: true });
+        }
+      });
+    }
+  }
+
+  function pauseBackgroundMusic() {
+    if (!bgMusic) return;
+    bgMusic.pause();
+    isMusicPlaying = false;
+    updateMusicButtonUI(false);
+  }
+
+  function toggleBackgroundMusic() {
+    if (!bgMusic) return;
+    if (isMusicPlaying) {
+      userManuallyPaused = true;
+      pauseBackgroundMusic();
+    } else {
+      userManuallyPaused = false;
+      playBackgroundMusic();
+    }
+  }
+
+  function updateMusicButtonUI(playing) {
+    if (!musicToggleBtn) return;
+    if (playing) {
+      musicToggleBtn.classList.add('is-playing');
+      musicToggleBtn.setAttribute('aria-pressed', 'true');
+      musicToggleBtn.setAttribute('title', 'Pause background music (Young and Beautiful by Lana Del Rey)');
+      musicToggleBtn.setAttribute('aria-label', 'Pause background music (Young and Beautiful by Lana Del Rey)');
+    } else {
+      musicToggleBtn.classList.remove('is-playing');
+      musicToggleBtn.setAttribute('aria-pressed', 'false');
+      musicToggleBtn.setAttribute('title', 'Play background music (Young and Beautiful by Lana Del Rey)');
+      musicToggleBtn.setAttribute('aria-label', 'Play background music (Young and Beautiful by Lana Del Rey)');
+    }
+  }
+
   /**
    * Official Invitation Lightbox Modal
    * Allows guests (especially on mobile) to tap to view an enlarged version
@@ -984,6 +1186,7 @@
   initSectionObserver();
   initRsvpIntegration();
   initInvitationLightbox();
+  initBackgroundMusic();
 
 
 })();

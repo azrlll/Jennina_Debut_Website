@@ -2963,6 +2963,9 @@ body.invitation-open .revealed-invitation-scene {
   padding: 6px 8px;
   border-radius: 10px;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .color-swatch-item:hover,
@@ -3000,6 +3003,26 @@ body.invitation-open .revealed-invitation-scene {
   text-align: center;
 }
 
+/* Active Selected Swatch State */
+.color-swatch-item.swatch-selected {
+  background: rgba(212, 175, 55, 0.22);
+  transform: translateY(-3px) scale(1.05);
+}
+
+.color-swatch-item.swatch-selected .swatch-color-circle {
+  outline: 3px solid #FEE896;
+  outline-offset: 3px;
+  border-color: #FFF2B2;
+  box-shadow: 0 0 16px rgba(212, 175, 55, 0.95), 0 0 8px rgba(254, 232, 150, 0.85);
+  transform: scale(1.12);
+}
+
+.color-swatch-item.swatch-selected .swatch-color-name {
+  color: #01261F;
+  font-weight: 900;
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.55);
+}
+
 /* Attire Outfit Gallery Grids */
 .attire-gallery-grid {
   display: grid;
@@ -3021,7 +3044,8 @@ body.invitation-open .revealed-invitation-scene {
 .attire-photo-card {
   display: flex;
   flex-direction: column;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, opacity 0.4s ease, filter 0.4s ease;
+  will-change: transform, opacity;
 }
 
 .attire-photo-card:hover {
@@ -3037,11 +3061,54 @@ body.invitation-open .revealed-invitation-scene {
   border-radius: 10px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), 0 0 10px rgba(212, 175, 55, 0.2);
   overflow: hidden;
+  transition: border-color 0.4s ease, outline-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .attire-photo-card:hover .photo-frame-inner {
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(212, 175, 55, 0.45);
   border-color: #F8E085;
+}
+
+/* ==========================================================================
+   INTERACTIVE COLOR SELECTION: FILTERING, HIGHLIGHTING & DIMMING
+   ========================================================================== */
+
+/* Dimmed non-matching outfits */
+.attire-gallery-grid.has-active-filter .attire-photo-card.card-dimmed {
+  opacity: 0.38;
+  transform: scale(0.96);
+  filter: grayscale(20%) contrast(0.92);
+}
+
+.attire-gallery-grid.has-active-filter .attire-photo-card.card-dimmed:hover {
+  opacity: 0.65;
+  transform: scale(0.98);
+  filter: none;
+}
+
+/* Highlighted matching outfits */
+.attire-gallery-grid.has-active-filter .attire-photo-card.card-highlighted {
+  opacity: 1;
+  transform: translateY(-7px) scale(1.04);
+  filter: none;
+  z-index: 2;
+}
+
+.attire-gallery-grid.has-active-filter .attire-photo-card.card-highlighted .photo-frame-inner {
+  border-color: #FEE896;
+  outline: 3px solid #D4AF37;
+  outline-offset: -3px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 25px rgba(212, 175, 55, 0.85), 0 0 12px rgba(254, 232, 150, 0.95);
+  animation: royalGoldPulse 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes royalGoldPulse {
+  0% {
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 16px rgba(212, 175, 55, 0.75), 0 0 8px rgba(254, 232, 150, 0.7);
+  }
+  100% {
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 28px rgba(212, 175, 55, 0.95), 0 0 14px rgba(254, 232, 150, 1);
+  }
 }
 
 .attire-outfit-img {
@@ -3400,6 +3467,25 @@ body.invitation-open .revealed-invitation-scene {
     animation: none !important;
   }
   .attire-photo-card:hover {
+    transform: none !important;
+  }
+  .attire-gallery-grid.has-active-filter .attire-photo-card.card-highlighted .photo-frame-inner {
+    animation: none !important;
+  }
+  .attire-gallery-grid.has-active-filter .attire-photo-card {
+    transition: none !important;
+  }
+  .color-swatch-item.swatch-selected {
+    transform: none !important;
+  }
+  .color-swatch-item.swatch-selected .swatch-color-circle {
+    transform: none !important;
+  }
+  .royal-music-btn,
+  .royal-music-btn.is-playing,
+  .royal-music-btn.is-playing .music-icon-wrapper {
+    animation: none !important;
+    transition: none !important;
     transform: none !important;
   }
 }
@@ -3839,4 +3925,122 @@ body.invitation-open .revealed-invitation-scene {
   right: -2px;
   background-position: top left;
   transform: scale(-1, -1);
+}
+
+
+/* ==========================================================================
+   FLOATING ROYAL BACKGROUND MUSIC CONTROLLER
+   Song: "Young and Beautiful" by Lana Del Rey
+   ========================================================================== */
+.royal-music-controller {
+  position: fixed;
+  bottom: clamp(18px, 3.5vw, 28px);
+  right: clamp(18px, 3.5vw, 28px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.royal-music-btn {
+  width: clamp(44px, 5vw, 48px);
+  height: clamp(44px, 5vw, 48px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #0B3D30 0%, #03231B 70%, #011410 100%);
+  border: 2px solid var(--royal-gold, #D4AF37);
+  outline: 1.5px solid rgba(254, 232, 150, 0.45);
+  outline-offset: -3.5px;
+  color: #FEE896;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 10px rgba(212, 175, 55, 0.25);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              box-shadow 0.35s ease, 
+              border-color 0.35s ease, 
+              background-color 0.35s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.royal-music-btn:hover,
+.royal-music-btn:focus-visible {
+  transform: scale(1.08);
+  border-color: #FFF2B2;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 16px rgba(212, 175, 55, 0.65);
+  outline: none;
+}
+
+.royal-music-btn:active {
+  transform: scale(0.96);
+}
+
+.music-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  position: relative;
+  color: #FEE896;
+  transition: transform 0.3s ease;
+}
+
+.music-svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.music-icon-pause {
+  display: none;
+}
+
+/* Playing State: Subtle gentle royal glow */
+.royal-music-btn.is-playing {
+  border-color: #FFF2B2;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), 
+              0 0 20px rgba(212, 175, 55, 0.8), 
+              0 0 10px rgba(254, 232, 150, 0.85);
+  animation: royalMusicGlow 2.8s ease-in-out infinite alternate;
+}
+
+.royal-music-btn.is-playing .music-icon-wrapper {
+  animation: gentleMusicNoteSway 3s ease-in-out infinite alternate;
+}
+
+.royal-music-btn.is-playing:hover .music-icon-play {
+  display: none;
+}
+
+.royal-music-btn.is-playing:hover .music-icon-pause {
+  display: block;
+}
+
+@keyframes royalMusicGlow {
+  0% {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 
+                0 0 12px rgba(212, 175, 55, 0.6), 
+                0 0 6px rgba(254, 232, 150, 0.5);
+  }
+  100% {
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6), 
+                0 0 24px rgba(212, 175, 55, 0.95), 
+                0 0 14px rgba(254, 232, 150, 0.95);
+  }
+}
+
+@keyframes gentleMusicNoteSway {
+  0% {
+    transform: rotate(-4deg);
+  }
+  100% {
+    transform: rotate(4deg);
+  }
 }

@@ -187,6 +187,41 @@ with sync_playwright() as p:
       assert img_loaded, f"Women's outfit image {i+1} failed to load"
     print("  [PASS] 6 Women's royal framed gowns verified and loaded")
 
+    # Interactive Attire Color Selection Tests
+    print("  Testing Interactive Attire Color Selection...")
+    # Test Roses Navy Blue selection (1-to-1 match)
+    roses_swatches.nth(0).click()
+    page.wait_for_timeout(250)
+    assert "swatch-selected" in roses_swatches.nth(0).get_attribute("class"), "Navy Blue swatch not selected"
+    assert "card-highlighted" in men_outfits.nth(0).get_attribute("class"), "Men outfit 0 not highlighted for Navy Blue"
+    assert "card-dimmed" in men_outfits.nth(1).get_attribute("class"), "Men outfit 1 not dimmed"
+
+    # Test Roses Black selection (1-to-many matches: [2, 4])
+    roses_swatches.nth(1).click()
+    page.wait_for_timeout(250)
+    assert "swatch-selected" not in roses_swatches.nth(0).get_attribute("class"), "Navy Blue did not deselect"
+    assert "card-highlighted" in men_outfits.nth(2).get_attribute("class"), "Men outfit 2 not highlighted for Black"
+    assert "card-highlighted" in men_outfits.nth(4).get_attribute("class"), "Men outfit 4 not highlighted for Black"
+
+    # Test Toggle-off on Black
+    roses_swatches.nth(1).click()
+    page.wait_for_timeout(250)
+    assert "swatch-selected" not in roses_swatches.nth(1).get_attribute("class"), "Black swatch did not toggle off"
+    assert "has-active-filter" not in page.locator("#galleryRoses").get_attribute("class"), "galleryRoses still has active filter"
+
+    # Test Guests Ivory selection (matches: [1, 4]) and Independence from Roses
+    guests_swatches.nth(0).click()
+    page.wait_for_timeout(250)
+    assert "swatch-selected" in guests_swatches.nth(0).get_attribute("class"), "Ivory swatch not selected in Guests"
+    assert "card-highlighted" in women_outfits.nth(1).get_attribute("class"), "Women outfit 1 not highlighted for Ivory"
+    assert "card-highlighted" in women_outfits.nth(4).get_attribute("class"), "Women outfit 4 not highlighted for Ivory"
+    assert "has-active-filter" not in page.locator("#galleryRoses").get_attribute("class"), "Roses filter affected by Guests!"
+
+    # Toggle off Guests
+    guests_swatches.nth(0).click()
+    page.wait_for_timeout(250)
+    print("  [PASS] Interactive color selection and outfit highlighting fully verified")
+
     page.screenshot(path="reference/desktop_09_attire_section.png")
 
     # =========================================================================
@@ -312,6 +347,31 @@ with sync_playwright() as p:
     dividers_count = page.locator(".royal-floral-divider").count()
     assert dividers_count >= 10, f"Expected at least 10 gold floral dividers, got {dividers_count}"
     print(f"  [PASS] {dividers_count} Gold Floral Dividers verified across entire page")
+
+    # =========================================================================
+    # PHASE 6: ROYAL BACKGROUND MUSIC CONTROLLER VERIFICATION (DESKTOP)
+    # =========================================================================
+    print("\n--- Testing Phase 6: Royal Background Music Controller ---")
+    audio = page.locator("#bgMusic")
+    assert audio.count() == 1, "Background audio element #bgMusic missing"
+    src = page.evaluate("document.getElementById('bgMusic').getAttribute('src')")
+    assert src == "assets/audio/young-and-beautiful.mp3", f"Expected src 'assets/audio/young-and-beautiful.mp3', got '{src}'"
+    loop = page.evaluate("document.getElementById('bgMusic').loop")
+    assert loop == True, "Audio loop must be true"
+    vol = page.evaluate("document.getElementById('bgMusic').volume")
+    assert round(vol, 2) == 0.30, f"Expected default volume 0.30 (30%), got {vol}"
+    print(f"  [PASS] Audio element configured: src='{src}', loop={loop}, volume={vol}")
+
+    music_btn = page.locator("#musicToggleBtn")
+    assert music_btn.is_visible(), "Music toggle button #musicToggleBtn is not visible"
+    assert "royal-music-btn" in music_btn.get_attribute("class"), "Button missing royal-music-btn class"
+    btn_box = music_btn.bounding_box()
+    assert btn_box['x'] > 1280 * 0.8, "Music button should be fixed in bottom-right"
+    assert btn_box['y'] > 850 * 0.8, "Music button should be fixed in bottom-right"
+    # Clicking toggle button without file handles gracefully
+    music_btn.click()
+    page.wait_for_timeout(200)
+    print("  [PASS] Floating music button verified in bottom-right with graceful interaction")
 
     # =========================================================================
     # 2. MOBILE TEST (iPhone 14 Viewport 390x844)
