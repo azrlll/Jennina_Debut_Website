@@ -69,7 +69,7 @@
       return;
     }
 
-    // Play background music (Young and Beautiful by Lana Del Rey)
+    // Play background music (Swan Lake - Swan Theme by Tchaikovsky)
     playBackgroundMusic();
 
     // Step 1: Start unrolling and curtain parting
@@ -1017,8 +1017,8 @@
 
   /* ------------------------------------------------------------------------
      PHASE 6: ROYAL BACKGROUND MUSIC CONTROLLER
-     Track: "Young and Beautiful" by Lana Del Rey
-     Path: assets/audio/young-and-beautiful.mp3
+     Track: "Swan Lake (Swan Theme)" by Pyotr Ilyich Tchaikovsky (performed by pianushko)
+     Path: assets/audio/swan-lake.mp3
      ------------------------------------------------------------------------ */
   const bgMusic = document.getElementById('bgMusic');
   const musicToggleBtn = document.getElementById('musicToggleBtn');
@@ -1152,13 +1152,13 @@
     if (playing) {
       musicToggleBtn.classList.add('is-playing');
       musicToggleBtn.setAttribute('aria-pressed', 'true');
-      musicToggleBtn.setAttribute('title', 'Pause background music (Young and Beautiful by Lana Del Rey)');
-      musicToggleBtn.setAttribute('aria-label', 'Pause background music (Young and Beautiful by Lana Del Rey)');
+      musicToggleBtn.setAttribute('title', 'Pause background music (Swan Lake - Swan Theme)');
+      musicToggleBtn.setAttribute('aria-label', 'Pause background music (Swan Lake - Swan Theme)');
     } else {
       musicToggleBtn.classList.remove('is-playing');
       musicToggleBtn.setAttribute('aria-pressed', 'false');
-      musicToggleBtn.setAttribute('title', 'Play background music (Young and Beautiful by Lana Del Rey)');
-      musicToggleBtn.setAttribute('aria-label', 'Play background music (Young and Beautiful by Lana Del Rey)');
+      musicToggleBtn.setAttribute('title', 'Play background music (Swan Lake - Swan Theme)');
+      musicToggleBtn.setAttribute('aria-label', 'Play background music (Swan Lake - Swan Theme)');
     }
   }
 

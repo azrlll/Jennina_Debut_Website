@@ -9,7 +9,8 @@ if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
 
 # Bind to free port (port 0 lets OS choose)
-class ReusableTCPServer(socketserver.TCPServer):
+class ReusableTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
+    daemon_threads = True
     allow_reuse_address = True
 
 httpd = ReusableTCPServer(('127.0.0.1', 0), http.server.SimpleHTTPRequestHandler)
@@ -355,7 +356,7 @@ with sync_playwright() as p:
     audio = page.locator("#bgMusic")
     assert audio.count() == 1, "Background audio element #bgMusic missing"
     src = page.evaluate("document.getElementById('bgMusic').getAttribute('src')")
-    assert src == "assets/audio/young-and-beautiful.mp3", f"Expected src 'assets/audio/young-and-beautiful.mp3', got '{src}'"
+    assert "swan-lake.mp3" in src, f"Expected src 'assets/audio/swan-lake.mp3', got '{src}'"
     loop = page.evaluate("document.getElementById('bgMusic').loop")
     assert loop == True, "Audio loop must be true"
     vol = page.evaluate("document.getElementById('bgMusic').volume")
