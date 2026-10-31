@@ -360,7 +360,7 @@ with sync_playwright() as p:
     loop = page.evaluate("document.getElementById('bgMusic').loop")
     assert loop == True, "Audio loop must be true"
     vol = page.evaluate("document.getElementById('bgMusic').volume")
-    assert round(vol, 2) == 0.30, f"Expected default volume 0.30 (30%), got {vol}"
+    assert round(vol, 2) == 1.0, f"Expected default volume 1.0 (100%), got {vol}"
     print(f"  [PASS] Audio element configured: src='{src}', loop={loop}, volume={vol}")
 
     music_btn = page.locator("#musicToggleBtn")

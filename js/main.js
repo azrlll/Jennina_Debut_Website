@@ -1028,8 +1028,8 @@
   function initBackgroundMusic() {
     if (!bgMusic || !musicToggleBtn) return;
 
-    // Set default volume to 30% and ensure continuous looping throughout the visit
-    bgMusic.volume = 0.30;
+    // Set default volume to 100% for clear audibility on mobile phone speakers and desktop
+    bgMusic.volume = 1.0;
     bgMusic.loop = true;
 
     // Synchronize button UI with audio element state
@@ -1079,7 +1079,7 @@
    */
   function attemptAutoplayOnSiteOpen() {
     if (!bgMusic) return;
-    bgMusic.volume = 0.30;
+    bgMusic.volume = 1.0;
 
     const playPromise = bgMusic.play();
     if (playPromise !== undefined) {
@@ -1095,7 +1095,7 @@
         const interactionEvents = ['click', 'touchstart', 'touchend', 'pointerdown', 'keydown', 'scroll'];
         const unlockAndPlay = () => {
           if (!userManuallyPaused) {
-            bgMusic.volume = 0.30;
+            bgMusic.volume = 1.0;
             bgMusic.play().then(() => {
               isMusicPlaying = true;
               updateMusicButtonUI(true);
@@ -1115,7 +1115,7 @@
 
   function playBackgroundMusic() {
     if (!bgMusic || userManuallyPaused) return;
-    bgMusic.volume = 0.30;
+    bgMusic.volume = 1.0;
 
     const playPromise = bgMusic.play();
     if (playPromise !== undefined) {
