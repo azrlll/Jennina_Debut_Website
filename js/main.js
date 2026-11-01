@@ -459,7 +459,7 @@
         'Franzchesca Ramiscal',
         'Jessica De Jesus',
         'Regine Magallanes',
-        'Josie Caoile',
+        'Armina Buenducho',
         'Ma. Shaina Uy',
         'Queenie May Uy',
         'Jane Chandler'
@@ -478,7 +478,7 @@
         'Janine Retoma',
         'Wilynne Sual',
         'Raymund Nava',
-        'Armina Buendicho',
+        'Heidi Aganinta',
         'Ronnie Cabanting',
         'Andrea Gonzales',
         'Christ Marie Lagat',
