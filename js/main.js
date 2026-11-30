@@ -462,7 +462,7 @@
         'Armina Buenducho',
         'Ma. Shaina Uy',
         'Queenie May Uy',
-        'Jane Chandler'
+        'Grace Caoile'
       ]
     },
     blueBills: {
@@ -481,9 +481,9 @@
         'Heidi Aganinta',
         'Ronnie Cabanting',
         'Andrea Gonzales',
-        'Christ Marie Lagat',
+        'Richard Solas',
         'Susette Amora',
-        'Eden Boiser',
+        'Josie Caoile',
         'Gessa Dellomas',
         'Maricel Tangalin',
         'Rose Marie Uy',

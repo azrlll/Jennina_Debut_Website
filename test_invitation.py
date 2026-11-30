@@ -118,7 +118,9 @@ with sync_playwright() as p:
     page.wait_for_timeout(400)
     assert page.locator("#listRoses .entourage-item").count() == 18, "Expected 18 Roses"
     assert page.locator("#listCandles .entourage-item").count() == 18, "Expected 18 Candles"
-    print("  [PASS] Phase 3 Section 1 verified")
+    # Verify updated 18th gift recipient
+    assert page.locator("#listCandles .entourage-item:nth-child(18) .entourage-name").inner_text() == "Grace Caoile", "18th gift must be Grace Caoile"
+    print("  [PASS] Phase 3 Section 1 verified (including 18th Gift: Grace Caoile)")
 
     # Phase 3 - Section 2: 18 Blue Bills + 18 Shots
     print("\n--- Testing Phase 3 Section 2: 18 Blue Bills + 18 Shots ---")
@@ -127,7 +129,10 @@ with sync_playwright() as p:
     page.wait_for_timeout(400)
     assert page.locator("#listBlueBills .entourage-item").count() == 18, "Expected 18 Blue Bills"
     assert page.locator("#listShots .entourage-item").count() == 18, "Expected 18 Shots"
-    print("  [PASS] Phase 3 Section 2 verified")
+    # Verify updated 11th and 13th blue bills recipients
+    assert page.locator("#listBlueBills .entourage-item:nth-child(11) .entourage-name").inner_text() == "Richard Solas", "11th blue bills must be Richard Solas"
+    assert page.locator("#listBlueBills .entourage-item:nth-child(13) .entourage-name").inner_text() == "Josie Caoile", "13th blue bills must be Josie Caoile"
+    print("  [PASS] Phase 3 Section 2 verified (including 11th: Richard Solas, 13th: Josie Caoile)")
 
     # =========================================================================
     # PHASE 4 - SECTION 1: ROYAL ATTIRE (DESKTOP)
