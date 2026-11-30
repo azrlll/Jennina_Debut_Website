@@ -69,7 +69,7 @@
       return;
     }
 
-    // Play background music (Swan Lake - Swan Theme by Tchaikovsky)
+    // Play background music (Waltz No. 2 by Dmitri Shostakovich)
     playBackgroundMusic();
 
     // Step 1: Start unrolling and curtain parting
@@ -1017,8 +1017,8 @@
 
   /* ------------------------------------------------------------------------
      PHASE 6: ROYAL BACKGROUND MUSIC CONTROLLER
-     Track: "Swan Lake (Swan Theme)" by Pyotr Ilyich Tchaikovsky (performed by pianushko)
-     Path: assets/audio/swan-lake.mp3
+     Track: "Waltz No. 2" by Dmitri Shostakovich
+     Path: assets/audio/waltz-no-2.mp3
      ------------------------------------------------------------------------ */
   const bgMusic = document.getElementById('bgMusic');
   const musicToggleBtn = document.getElementById('musicToggleBtn');
@@ -1152,13 +1152,13 @@
     if (playing) {
       musicToggleBtn.classList.add('is-playing');
       musicToggleBtn.setAttribute('aria-pressed', 'true');
-      musicToggleBtn.setAttribute('title', 'Pause background music (Swan Lake - Swan Theme)');
-      musicToggleBtn.setAttribute('aria-label', 'Pause background music (Swan Lake - Swan Theme)');
+      musicToggleBtn.setAttribute('title', 'Pause background music (Waltz No. 2 by Dmitri Shostakovich)');
+      musicToggleBtn.setAttribute('aria-label', 'Pause background music (Waltz No. 2 by Dmitri Shostakovich)');
     } else {
       musicToggleBtn.classList.remove('is-playing');
       musicToggleBtn.setAttribute('aria-pressed', 'false');
-      musicToggleBtn.setAttribute('title', 'Play background music (Swan Lake - Swan Theme)');
-      musicToggleBtn.setAttribute('aria-label', 'Play background music (Swan Lake - Swan Theme)');
+      musicToggleBtn.setAttribute('title', 'Play background music (Waltz No. 2 by Dmitri Shostakovich)');
+      musicToggleBtn.setAttribute('aria-label', 'Play background music (Waltz No. 2 by Dmitri Shostakovich)');
     }
   }
 

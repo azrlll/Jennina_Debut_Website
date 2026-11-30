@@ -361,7 +361,7 @@ with sync_playwright() as p:
     audio = page.locator("#bgMusic")
     assert audio.count() == 1, "Background audio element #bgMusic missing"
     src = page.evaluate("document.getElementById('bgMusic').getAttribute('src')")
-    assert "swan-lake.mp3" in src, f"Expected src 'assets/audio/swan-lake.mp3', got '{src}'"
+    assert "waltz-no-2.mp3" in src, f"Expected src to contain 'waltz-no-2.mp3', got '{src}'"
     loop = page.evaluate("document.getElementById('bgMusic').loop")
     assert loop == True, "Audio loop must be true"
     vol = page.evaluate("document.getElementById('bgMusic').volume")
