@@ -118,9 +118,10 @@ with sync_playwright() as p:
     page.wait_for_timeout(400)
     assert page.locator("#listRoses .entourage-item").count() == 18, "Expected 18 Roses"
     assert page.locator("#listCandles .entourage-item").count() == 18, "Expected 18 Candles"
-    # Verify updated 18th gift recipient
+    # Verify updated 15th and 18th candles & gifts recipients
+    assert page.locator("#listCandles .entourage-item:nth-child(15) .entourage-name").inner_text() == "Glendalyn Caoile", "15th candles and gifts must be Glendalyn Caoile"
     assert page.locator("#listCandles .entourage-item:nth-child(18) .entourage-name").inner_text() == "Grace Caoile", "18th gift must be Grace Caoile"
-    print("  [PASS] Phase 3 Section 1 verified (including 18th Gift: Grace Caoile)")
+    print("  [PASS] Phase 3 Section 1 verified (including 15th: Glendalyn Caoile, 18th: Grace Caoile)")
 
     # Phase 3 - Section 2: 18 Blue Bills + 18 Shots
     print("\n--- Testing Phase 3 Section 2: 18 Blue Bills + 18 Shots ---")
@@ -129,10 +130,12 @@ with sync_playwright() as p:
     page.wait_for_timeout(400)
     assert page.locator("#listBlueBills .entourage-item").count() == 18, "Expected 18 Blue Bills"
     assert page.locator("#listShots .entourage-item").count() == 18, "Expected 18 Shots"
-    # Verify updated 11th and 13th blue bills recipients
+    # Verify updated 11th, 13th, and 18th blue bills and 10th shots recipients
     assert page.locator("#listBlueBills .entourage-item:nth-child(11) .entourage-name").inner_text() == "Richard Solas", "11th blue bills must be Richard Solas"
-    assert page.locator("#listBlueBills .entourage-item:nth-child(13) .entourage-name").inner_text() == "Josie Caoile", "13th blue bills must be Josie Caoile"
-    print("  [PASS] Phase 3 Section 2 verified (including 11th: Richard Solas, 13th: Josie Caoile)")
+    assert page.locator("#listBlueBills .entourage-item:nth-child(13) .entourage-name").inner_text() == "Armina Buendicho", "13th blue bills must be Armina Buendicho"
+    assert page.locator("#listBlueBills .entourage-item:nth-child(18) .entourage-name").inner_text() == "Jeffril Alegre", "18th blue bills must be Jeffril Alegre"
+    assert page.locator("#listShots .entourage-item:nth-child(10) .entourage-name").inner_text() == "Raniel Villamor", "10th shots must be Raniel Villamor"
+    print("  [PASS] Phase 3 Section 2 verified (including Blue Bills 11th/13th/18th and Shots 10th)")
 
     # =========================================================================
     # PHASE 4 - SECTION 1: ROYAL ATTIRE (DESKTOP)

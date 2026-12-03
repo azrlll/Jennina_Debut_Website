@@ -459,7 +459,7 @@
         'Franzchesca Ramiscal',
         'Jessica De Jesus',
         'Regine Magallanes',
-        'Armina Buenducho',
+        'Glendalyn Caoile',
         'Ma. Shaina Uy',
         'Queenie May Uy',
         'Grace Caoile'
@@ -483,12 +483,12 @@
         'Andrea Gonzales',
         'Richard Solas',
         'Susette Amora',
-        'Josie Caoile',
+        'Armina Buendicho',
         'Gessa Dellomas',
         'Maricel Tangalin',
         'Rose Marie Uy',
         'Rosanna Real',
-        'Influcella Berango'
+        'Jeffril Alegre'
       ]
     },
     shots: {
@@ -506,7 +506,7 @@
         'Jeremy Isipin',
         'Mae Castillejos',
         'Amber Timbang',
-        'Ralph Chandler',
+        'Raniel Villamor',
         'Angelo Torqueza',
         'Kimpee Sta. Rufina',
         'Maria Luz Avinado',
