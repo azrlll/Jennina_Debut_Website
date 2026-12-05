@@ -1109,38 +1109,154 @@
   }
 
   /**
-   * Official Invitation Lightbox Modal
-   * Allows guests (especially on mobile) to tap to view an enlarged version
+   * Royal Portrait Gallery (Populated from js/config.js)
+   * Staggered Baroque Rectangular & Oval Gold Frames with Tap-to-Enlarge
+   */
+  let openLightboxImage = null;
+
+  function populateRoyalGallery() {
+    const galleryCfg = CONFIG.gallery;
+    const colLeft = document.getElementById('galleryColLeft');
+    const colRight = document.getElementById('galleryColRight');
+    if (!galleryCfg || !Array.isArray(galleryCfg.photos) || !colLeft || !colRight) return;
+
+    const kickerEl = document.getElementById('galleryKicker');
+    const titleEl = document.getElementById('galleryTitle');
+    const subtitleEl = document.getElementById('gallerySubtitle');
+    if (kickerEl && galleryCfg.kicker) kickerEl.textContent = galleryCfg.kicker;
+    if (titleEl && galleryCfg.title) titleEl.textContent = galleryCfg.title;
+    if (subtitleEl && galleryCfg.subtitle) subtitleEl.textContent = galleryCfg.subtitle;
+
+    colLeft.innerHTML = '';
+    colRight.innerHTML = '';
+
+    const leftFrag = document.createDocumentFragment();
+    const rightFrag = document.createDocumentFragment();
+
+    galleryCfg.photos.forEach((photo, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gallery-frame-item';
+      btn.setAttribute('aria-label', `View full-size portrait: ${photo.alt || `Portrait ${idx + 1}`}`);
+
+      const picture = document.createElement('picture');
+      if (photo.src && photo.src.endsWith('.webp')) {
+        const source = document.createElement('source');
+        source.srcset = photo.src;
+        source.type = 'image/webp';
+        picture.appendChild(source);
+      }
+
+      const img = document.createElement('img');
+      img.src = photo.fallback || photo.src;
+      img.alt = photo.alt || `Jennina Portrait ${idx + 1}`;
+      img.className = 'gallery-portrait-img';
+      img.loading = 'eager';
+      img.decoding = 'async';
+      if (photo.objectPosition) {
+        img.style.objectPosition = photo.objectPosition;
+      }
+      picture.appendChild(img);
+
+      if (photo.frame === 'oval') {
+        const ovalWrap = document.createElement('div');
+        ovalWrap.className = 'gallery-frame-oval';
+
+        const mask = document.createElement('div');
+        mask.className = 'gallery-oval-photo-mask';
+        mask.appendChild(picture);
+
+        const overlay = document.createElement('img');
+        overlay.src = 'assets/decorations/gold-baroque-oval.png';
+        overlay.alt = '';
+        overlay.className = 'gallery-oval-overlay';
+        overlay.setAttribute('aria-hidden', 'true');
+
+        ovalWrap.appendChild(mask);
+        ovalWrap.appendChild(overlay);
+        btn.appendChild(ovalWrap);
+      } else {
+        const rectWrap = document.createElement('div');
+        rectWrap.className = 'gallery-frame-rect';
+
+        ['c-tl', 'c-tr', 'c-bl', 'c-br'].forEach(pos => {
+          const corner = document.createElement('span');
+          corner.className = `rect-corner-ornament ${pos}`;
+          corner.setAttribute('aria-hidden', 'true');
+          rectWrap.appendChild(corner);
+        });
+
+        const inner = document.createElement('div');
+        inner.className = 'gallery-rect-inner';
+        inner.appendChild(picture);
+        rectWrap.appendChild(inner);
+        btn.appendChild(rectWrap);
+      }
+
+      btn.addEventListener('click', () => {
+        if (typeof openLightboxImage === 'function') {
+          openLightboxImage(photo.fallback || photo.src, photo.alt || `Jennina Portrait ${idx + 1}`, btn);
+        }
+      });
+
+      if (photo.column === 'right') {
+        rightFrag.appendChild(btn);
+      } else {
+        leftFrag.appendChild(btn);
+      }
+    });
+
+    colLeft.appendChild(leftFrag);
+    colRight.appendChild(rightFrag);
+  }
+
+  /**
+   * Official Invitation & Gallery Lightbox Modal
+   * Allows guests (especially on mobile) to tap to view enlarged invitation or portraits
    */
   function initInvitationLightbox() {
     const container = document.querySelector('.official-invitation-container');
     const modal = document.getElementById('invitationLightbox');
     const closeBtn = document.getElementById('lightboxCloseBtn');
     const backdrop = document.getElementById('lightboxBackdrop');
+    const lightboxImg = modal ? modal.querySelector('.lightbox-enlarged-img') : null;
 
     if (!container || !modal) return;
 
-    function openModal() {
+    const defaultSrc = lightboxImg ? lightboxImg.getAttribute('src') : 'assets/images/jennina-official-invitation.png';
+    const defaultAlt = lightboxImg ? lightboxImg.getAttribute('alt') : 'Enlarged Official Debut Invitation';
+    let lastTriggerEl = container;
+
+    function openModal(src, alt, triggerEl) {
+      if (lightboxImg) {
+        lightboxImg.src = src || defaultSrc;
+        lightboxImg.alt = alt || defaultAlt;
+      }
+      lastTriggerEl = triggerEl || container;
       modal.removeAttribute('hidden');
       requestAnimationFrame(() => modal.classList.add('active'));
       document.body.style.overflow = 'hidden';
       if (closeBtn) closeBtn.focus();
     }
 
+    openLightboxImage = openModal;
+
     function closeModal() {
       modal.classList.remove('active');
       setTimeout(() => {
         modal.setAttribute('hidden', '');
         document.body.style.overflow = '';
-        container.focus();
+        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+          lastTriggerEl.focus();
+        }
       }, 300);
     }
 
-    container.addEventListener('click', openModal);
+    container.addEventListener('click', () => openModal(defaultSrc, defaultAlt, container));
     container.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openModal();
+        openModal(defaultSrc, defaultAlt, container);
       }
     });
 
@@ -1158,6 +1274,7 @@
   populateTraditionLists();
   initMobileTraditionTabs();
   populateAttireSection();
+  populateRoyalGallery();
   initSectionObserver();
   initRsvpIntegration();
   initInvitationLightbox();

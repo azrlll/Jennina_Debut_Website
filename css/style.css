@@ -4044,3 +4044,356 @@ body.invitation-open .revealed-invitation-scene {
     transform: rotate(4deg);
   }
 }
+
+
+/* ==========================================================================
+   ROYAL PORTRAIT GALLERY — BAROQUE GOLD-FRAMED EDITORIAL COLLAGE
+   Inspired by vintage gold museum gallery wall in Royal Emerald & Cream theme
+   ========================================================================== */
+
+.gallery-section {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.gallery-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.4rem, 5vw, 3.8rem) clamp(1.25rem, 4vw, 3rem);
+  background:
+    radial-gradient(ellipse at 18% 15%, rgba(212, 175, 55, 0.14) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 82%, rgba(212, 175, 55, 0.14) 0%, transparent 52%),
+    linear-gradient(180deg, #FDFBF5 0%, #F7F1E2 52%, #FAF5E8 100%);
+}
+
+.gallery-roses-bg {
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+/* Warm Candlelit Royal Lantern Accents */
+.gallery-lantern {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.45));
+  opacity: 0.88;
+}
+
+.gallery-lantern-tr {
+  top: -12px;
+  right: 12px;
+  width: clamp(68px, 9vw, 108px);
+}
+
+.gallery-lantern-bl {
+  bottom: 18px;
+  left: 10px;
+  width: clamp(60px, 8vw, 94px);
+  opacity: 0.78;
+}
+
+.gallery-lantern-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.gallery-card-content {
+  position: relative;
+  z-index: 2;
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.gallery-crown-badge {
+  width: 64px;
+  margin: 0 auto 0.65rem;
+}
+
+.gallery-crown-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 10px rgba(2, 56, 46, 0.2));
+}
+
+.gallery-kicker {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8C6D1F;
+  margin-bottom: 0.35rem;
+}
+
+.gallery-title {
+  margin-bottom: 0.45rem;
+}
+
+.gallery-subtitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(0.95rem, 2vw, 1.12rem);
+  color: #2B4A3E;
+  max-width: 520px;
+  margin: 0 auto 0.8rem;
+  line-height: 1.5;
+}
+
+.gallery-divider-ornament {
+  color: #B89128;
+  font-size: 1.15rem;
+  letter-spacing: 0.35em;
+}
+
+/* Staggered 2-Column Editorial Collage */
+.royal-gallery-collage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3.2vw, 2.5rem);
+  align-items: start;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.gallery-column {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.6rem, 3.6vw, 2.75rem);
+  align-items: center;
+}
+
+/* Asymmetric stagger like the reference gallery wall */
+.gallery-col-right {
+  padding-top: clamp(1.8rem, 4.5vw, 3.5rem);
+}
+
+/* Base Portrait Item Button */
+.gallery-frame-item {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gallery-frame-item:hover {
+  transform: translateY(-6px) scale(1.015);
+}
+
+.gallery-frame-item:focus-visible {
+  outline: 3px solid #D4AF37;
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+
+/* --------------------------------------------------------------------------
+   1. ORNATE RECTANGULAR BAROQUE GOLD FRAME
+   -------------------------------------------------------------------------- */
+.gallery-frame-rect {
+  position: relative;
+  padding: 13px;
+  border-radius: 6px;
+  background:
+    linear-gradient(135deg,
+      #F7DF8E 0%,
+      #D4AF37 18%,
+      #9B7220 38%,
+      #E8C96A 56%,
+      #B5882B 78%,
+      #F5DA82 100%);
+  box-shadow:
+    0 14px 32px rgba(2, 34, 27, 0.28),
+    0 4px 10px rgba(102, 74, 15, 0.25),
+    inset 0 2px 3px rgba(255, 249, 219, 0.85),
+    inset 0 -2px 4px rgba(78, 53, 8, 0.65);
+}
+
+.gallery-frame-rect::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px solid rgba(255, 244, 198, 0.72);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.gallery-frame-rect::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid rgba(92, 63, 10, 0.55);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Sculpted Baroque Gold Corner Ornaments on Rectangular Frames */
+.rect-corner-ornament {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  background-image: url('../assets/decorations/gold-corner-filigree.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 1px 2px rgba(60, 40, 5, 0.45));
+}
+
+.rect-corner-ornament.c-tl { top: -4px; left: -4px; }
+.rect-corner-ornament.c-tr { top: -4px; right: -4px; transform: scaleX(-1); }
+.rect-corner-ornament.c-bl { bottom: -4px; left: -4px; transform: scaleY(-1); }
+.rect-corner-ornament.c-br { bottom: -4px; right: -4px; transform: scale(-1); }
+
+.gallery-rect-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #0D2921;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.45);
+}
+
+.gallery-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-frame-item:hover .gallery-portrait-img {
+  transform: scale(1.04);
+}
+
+/* --------------------------------------------------------------------------
+   2. ORNATE OVAL BAROQUE GOLD FRAME (Real 3D Carved Frame Asset)
+   -------------------------------------------------------------------------- */
+.gallery-frame-oval {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 417 / 598;
+  filter: drop-shadow(0 14px 26px rgba(2, 34, 27, 0.28));
+}
+
+.gallery-oval-photo-mask {
+  position: absolute;
+  top: 17.5%;
+  left: 15.5%;
+  width: 69%;
+  height: 67.5%;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+  background: #0D2921;
+}
+
+.gallery-oval-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}
+
+/* Subtle Caption Below Collage */
+.gallery-tap-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6B5320;
+}
+
+.gallery-caption-star {
+  color: #D4AF37;
+}
+
+/* Lightbox Caption Enhancement */
+.lightbox-enlarged-img {
+  max-height: 84vh;
+  max-width: 92vw;
+  object-fit: contain;
+}
+
+/* Responsive Refinements for Tablet & Mobile */
+@media (max-width: 640px) {
+  .gallery-card {
+    padding: 2rem 0.85rem 2.2rem;
+  }
+
+  .gallery-lantern-tr {
+    width: 52px;
+    top: -6px;
+    right: 4px;
+    opacity: 0.75;
+  }
+
+  .gallery-lantern-bl {
+    width: 42px;
+    bottom: 46px;
+    left: 4px;
+    opacity: 0.65;
+  }
+
+  .royal-gallery-collage {
+    gap: 0.9rem;
+  }
+
+  .gallery-column {
+    gap: 1.25rem;
+  }
+
+  .gallery-col-right {
+    padding-top: 1.4rem;
+  }
+
+  .gallery-frame-rect {
+    padding: 8px;
+  }
+
+  .rect-corner-ornament {
+    width: 24px;
+    height: 24px;
+  }
+
+  .gallery-tap-caption {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-frame-item,
+  .gallery-portrait-img {
+    transition: none;
+  }
+  .gallery-frame-item:hover,
+  .gallery-frame-item:hover .gallery-portrait-img {
+    transform: none;
+  }
+}

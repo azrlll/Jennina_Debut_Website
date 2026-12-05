@@ -202,5 +202,61 @@ window.DEBUT_CONFIG = {
         { src: 'assets/attire/attire-women-6.png', alt: "Women's Royal Formal Gown Inspiration 6" }
       ]
     }
+  },
+
+  gallery: {
+    kicker: 'A Glimpse of the Celebrant',
+    title: 'Royal Gallery',
+    subtitle: "Celebrating Jennina's Eighteenth Year in Timeless Elegance",
+    photos: [
+      {
+        src: 'assets/gallery/jenn-portrait-1.webp',
+        fallback: 'assets/gallery/jenn-portrait-1.jpg',
+        alt: 'Jennina in an emerald green gown in an enchanted garden',
+        frame: 'rect',
+        column: 'left',
+        objectPosition: '50% 18%'
+      },
+      {
+        src: 'assets/gallery/jenn-portrait-2.webp',
+        fallback: 'assets/gallery/jenn-portrait-2.jpg',
+        alt: 'Jennina seated in an emerald tulle ballgown with floral bouquet',
+        frame: 'oval',
+        column: 'right',
+        objectPosition: '50% 18%'
+      },
+      {
+        src: 'assets/gallery/jenn-portrait-4.webp',
+        fallback: 'assets/gallery/jenn-portrait-4.jpg',
+        alt: 'Jennina seated in a regal crimson red ballgown',
+        frame: 'oval',
+        column: 'left',
+        objectPosition: '50% 16%'
+      },
+      {
+        src: 'assets/gallery/jenn-portrait-6.webp',
+        fallback: 'assets/gallery/jenn-portrait-6.jpg',
+        alt: 'Jennina in a silver-white lace gown surrounded by garden blooms',
+        frame: 'rect',
+        column: 'right',
+        objectPosition: '50% 22%'
+      },
+      {
+        src: 'assets/gallery/jenn-portrait-3.webp',
+        fallback: 'assets/gallery/jenn-portrait-3.jpg',
+        alt: 'Jennina smiling in a white lace gown beside enchanted florals',
+        frame: 'rect',
+        column: 'left',
+        objectPosition: '50% 16%'
+      },
+      {
+        src: 'assets/gallery/jenn-portrait-5.webp',
+        fallback: 'assets/gallery/jenn-portrait-5.jpg',
+        alt: 'Jennina in a crimson red gown beneath a crystal chandelier',
+        frame: 'rect',
+        column: 'right',
+        objectPosition: '50% 16%'
+      }
+    ]
   }
 };

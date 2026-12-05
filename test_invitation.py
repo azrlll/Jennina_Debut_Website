@@ -277,6 +277,38 @@ with sync_playwright() as p:
     print("  [PASS] Section 3 (Important Reminders & Triad Cards) verified")
 
     # =========================================================================
+    # ROYAL PORTRAIT GALLERY (BEFORE RSVP) VERIFICATION
+    # =========================================================================
+    print("\n--- Testing Royal Portrait Gallery (Before RSVP) ---")
+    gal_sec = page.locator("#gallerySection")
+    gal_sec.scroll_into_view_if_needed()
+    page.wait_for_timeout(600)
+    assert page.is_visible("#gallerySection .gallery-title"), "Royal Gallery title missing"
+    gal_items = page.locator("#royalGalleryCollage .gallery-frame-item")
+    assert gal_items.count() == 6, f"Expected 6 gallery portraits, got {gal_items.count()}"
+    assert page.locator("#royalGalleryCollage .gallery-frame-oval").count() == 2, "Expected 2 oval gold frames"
+    assert page.locator("#royalGalleryCollage .gallery-frame-rect").count() == 4, "Expected 4 rectangular gold frames"
+    # Verify gallery appears strictly before RSVP in DOM order
+    gal_before_rsvp = page.evaluate("""() => {
+      const g = document.getElementById('gallerySection');
+      const r = document.getElementById('rsvpSection');
+      return Boolean(g && r && (g.compareDocumentPosition(r) & Node.DOCUMENT_POSITION_FOLLOWING));
+    }""")
+    assert gal_before_rsvp, "Royal Gallery must appear before RSVP section"
+    # Verify all 6 portrait images loaded
+    page.evaluate("() => Promise.all(Array.from(document.querySelectorAll('#royalGalleryCollage img.gallery-portrait-img')).map(img => img.decode ? img.decode().catch(() => {}) : Promise.resolve()))")
+    for i in range(6):
+      loaded = page.evaluate(f"() => document.querySelectorAll('#royalGalleryCollage img.gallery-portrait-img')[{i}].complete && document.querySelectorAll('#royalGalleryCollage img.gallery-portrait-img')[{i}].naturalWidth > 0")
+      assert loaded, f"Gallery portrait image {i+1} failed to load"
+    # Verify clicking a portrait opens the lightbox
+    gal_items.nth(0).click()
+    page.wait_for_timeout(350)
+    assert page.is_visible("#invitationLightbox"), "Gallery portrait lightbox failed to open"
+    page.click("#lightboxCloseBtn")
+    page.wait_for_timeout(350)
+    print("  [PASS] Royal Portrait Gallery verified (6 framed portraits, before RSVP, lightbox works)")
+
+    # =========================================================================
     # PHASE 5: SECTION 10 — ZITE RSVP INTEGRATION VERIFICATION
     # =========================================================================
     print("\n--- Testing Phase 5: Zite RSVP Integration ---")
