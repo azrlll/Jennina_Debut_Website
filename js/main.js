@@ -345,7 +345,7 @@
 
   /* ------------------------------------------------------------------------
      PHASE 2: LIVE ROYAL COUNTDOWN TIMER
-     Target: February 5, 2027 at 4:00 PM Asia/Manila (UTC+08:00)
+     Target: February 5, 2027 at 4:30 PM Asia/Manila (UTC+08:00)
      ------------------------------------------------------------------------ */
   const countDays = document.getElementById('countDays');
   const countHours = document.getElementById('countHours');
@@ -354,8 +354,8 @@
   const countdownGrid = document.getElementById('countdownGrid');
   const countdownArrived = document.getElementById('countdownArrived');
 
-  // Exact target timestamp: February 5, 2027 at 4:00 PM Asia/Manila (UTC+08:00)
-  const TARGET_DATE = new Date('2027-02-05T16:00:00+08:00').getTime();
+  // Exact target timestamp: February 5, 2027 at 4:30 PM Asia/Manila (UTC+08:00)
+  const TARGET_DATE = new Date('2027-02-05T16:30:00+08:00').getTime();
 
   function updateDigit(element, newValue) {
     if (!element) return;

@@ -74,7 +74,7 @@ with sync_playwright() as p:
     assert page.is_visible("text=The Special Occasion Will Be Held On"), "Section 1: 'The Special Occasion Will Be Held On' missing"
     assert page.is_visible("text=FEBRUARY 5, 2027"), "Section 1: 'FEBRUARY 5, 2027' missing"
     assert page.is_visible("text=FRIDAY"), "Section 1: 'FRIDAY' missing"
-    assert page.is_visible("text=4:00 PM"), "Section 1: '4:00 PM' missing"
+    assert page.is_visible("text=4:30 PM"), "Section 1: '4:30 PM' missing"
     print("  [PASS] Section 1 (Save the Date) verified")
 
     # Phase 2 - Section 2: Live Countdown
