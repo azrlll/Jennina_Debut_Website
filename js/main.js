@@ -8,6 +8,105 @@
 (function () {
   'use strict';
 
+  // Centralized Event Configuration (defined in js/config.js)
+  const CONFIG = window.DEBUT_CONFIG || {};
+  const EVENT_CFG = CONFIG.event || {};
+  const VENUE_CFG = CONFIG.venue || {};
+  const RSVP_CFG = CONFIG.rsvp || {};
+  const MUSIC_CFG = CONFIG.music || {};
+  const CELEBRANT_CFG = CONFIG.celebrant || {};
+
+  /**
+   * Populate event details, venue, RSVP copy, and footer from centralized config
+   */
+  function applyEventConfig() {
+    const officialImg = document.getElementById('officialInvitationImg');
+    if (officialImg && EVENT_CFG.weekdayTitle && EVENT_CFG.dateFormatted && EVENT_CFG.timeDisplay && VENUE_CFG.name) {
+      officialImg.alt = `${CELEBRANT_CFG.name || 'Jennina'} Turns ${CELEBRANT_CFG.age || 18} - Official Debut Invitation - ${EVENT_CFG.weekdayTitle}, ${EVENT_CFG.dateFormatted} at ${EVENT_CFG.timeDisplay} at ${VENUE_CFG.name} (${VENUE_CFG.hall || ''})`;
+    }
+
+    const saveDateHeroBlock = document.getElementById('saveDateHeroBlock');
+    if (saveDateHeroBlock && EVENT_CFG.dateFormatted && EVENT_CFG.weekdayTitle && EVENT_CFG.timeDisplay) {
+      saveDateHeroBlock.setAttribute('aria-label', `Celebration date: ${EVENT_CFG.dateFormatted}, ${EVENT_CFG.weekdayTitle}, ${EVENT_CFG.timeDisplay}`);
+    }
+
+    const saveDateFull = document.getElementById('saveDateFull');
+    if (saveDateFull && EVENT_CFG.dateDisplay) saveDateFull.textContent = EVENT_CFG.dateDisplay;
+
+    const saveDateDay = document.getElementById('saveDateDay');
+    if (saveDateDay && EVENT_CFG.weekday) saveDateDay.textContent = EVENT_CFG.weekday;
+
+    const saveDateTime = document.getElementById('saveDateTime');
+    if (saveDateTime && EVENT_CFG.timeDisplay) saveDateTime.textContent = EVENT_CFG.timeDisplay;
+
+    const countdownCaption = document.getElementById('countdownTargetCaption');
+    if (countdownCaption && EVENT_CFG.dateFormatted && EVENT_CFG.timeDisplay) {
+      const tz = EVENT_CFG.timezoneLabel ? ` (${EVENT_CFG.timezoneLabel})` : '';
+      countdownCaption.textContent = `${EVENT_CFG.dateFormatted} • ${EVENT_CFG.timeDisplay}${tz}`;
+    }
+
+    const calYear = document.getElementById('calendarYearLabel');
+    if (calYear && EVENT_CFG.year) calYear.textContent = String(EVENT_CFG.year);
+
+    const calMonth = document.getElementById('calendarMonthTitle');
+    if (calMonth && EVENT_CFG.month) calMonth.textContent = EVENT_CFG.month;
+
+    const calLegend = document.getElementById('calendarLegendText');
+    if (calLegend && EVENT_CFG.weekdayTitle && EVENT_CFG.month && EVENT_CFG.day) {
+      calLegend.textContent = `${EVENT_CFG.weekdayTitle}, ${EVENT_CFG.month} ${EVENT_CFG.day} • ${CELEBRANT_CFG.name || 'Jennina'}'s ${CELEBRANT_CFG.age || 18}th Birthday Celebration`;
+    }
+
+    const venueName = document.getElementById('venueName');
+    if (venueName && VENUE_CFG.name) venueName.textContent = VENUE_CFG.name;
+
+    const venueHall = document.getElementById('venueHall');
+    if (venueHall && VENUE_CFG.hall) venueHall.textContent = VENUE_CFG.hall;
+
+    const venueAddress = document.getElementById('venueAddress');
+    if (venueAddress && VENUE_CFG.addressLine1 && VENUE_CFG.addressLine2) {
+      venueAddress.innerHTML = `${VENUE_CFG.addressLine1}<br>${VENUE_CFG.addressLine2}`;
+    }
+
+    const venueLandmark = document.getElementById('venueLandmark');
+    if (venueLandmark && VENUE_CFG.landmark) venueLandmark.textContent = VENUE_CFG.landmark;
+
+    const btnViewLocation = document.getElementById('btnViewLocation');
+    if (btnViewLocation && VENUE_CFG.mapsUrl) {
+      btnViewLocation.href = VENUE_CFG.mapsUrl;
+      if (VENUE_CFG.name) {
+        btnViewLocation.setAttribute('aria-label', `View location of ${VENUE_CFG.name} on Google Maps`);
+      }
+    }
+
+    const reminderPunctuality = document.getElementById('reminderPunctualityDesc');
+    if (reminderPunctuality && EVENT_CFG.timeDisplay) {
+      reminderPunctuality.textContent = `Kindly arrive before ${EVENT_CFG.timeDisplay} for registration & seating.`;
+    }
+
+    const rsvpMainMessage = document.getElementById('rsvpMainMessage');
+    if (rsvpMainMessage && RSVP_CFG.deadline) {
+      rsvpMainMessage.textContent = `We have reserved seats for you. Hope to see you on my birthday. Kindly confirm on or before ${RSVP_CFG.deadline} by replying through Messenger or our website.`;
+    }
+
+    const rsvpDeadlineText = document.getElementById('rsvpDeadlineText');
+    if (rsvpDeadlineText && RSVP_CFG.deadline) {
+      rsvpDeadlineText.textContent = `Kindly Confirm on or Before ${RSVP_CFG.deadline}`;
+    }
+
+    const rsvpPolicyNotice = document.getElementById('rsvpPolicyNotice');
+    if (rsvpPolicyNotice && RSVP_CFG.policyNotice) {
+      rsvpPolicyNotice.textContent = RSVP_CFG.policyNotice;
+    }
+
+    const footerMonogram = document.getElementById('footerMonogram');
+    if (footerMonogram && CELEBRANT_CFG.monogram) footerMonogram.textContent = CELEBRANT_CFG.monogram;
+
+    const footerTagline = document.getElementById('footerTagline');
+    if (footerTagline && EVENT_CFG.dateFormatted) {
+      footerTagline.textContent = `${EVENT_CFG.dateFormatted} • An Enchanted Royal Debut`;
+    }
+  }
+
   // DOM Elements
   const body = document.body;
   const scrollTrigger = document.getElementById('scrollTrigger');
@@ -354,8 +453,8 @@
   const countdownGrid = document.getElementById('countdownGrid');
   const countdownArrived = document.getElementById('countdownArrived');
 
-  // Exact target timestamp: February 5, 2027 at 4:30 PM Asia/Manila (UTC+08:00)
-  const TARGET_DATE = new Date('2027-02-05T16:30:00+08:00').getTime();
+  // Exact target timestamp loaded from centralized config (js/config.js)
+  const TARGET_DATE = new Date(EVENT_CFG.isoDateTime || '2027-02-05T16:30:00+08:00').getTime();
 
   function updateDigit(element, newValue) {
     if (!element) return;
@@ -408,116 +507,9 @@
 
   /* ------------------------------------------------------------------------
      PHASE 3: 18 TRADITIONS PROGRAM DATA & DYNAMIC RENDERING
-     Sections:
-       - 18 Roses + 18 Candles & Gifts (Reference: Page 2 of PDF)
-       - 18 Blue Bills + 18 Shots (Reference: Page 3 of PDF)
+     Loaded from centralized configuration (js/config.js)
      ------------------------------------------------------------------------ */
-  const TRADITIONS_REGISTRY = {
-    roses: {
-      id: 'roses',
-      containerId: 'listRoses',
-      title: '18 Roses',
-      tagline: 'The First Dance & Guiding Gentlemen',
-      names: [
-        'Jielun Martija',
-        'Ralph Chandler',
-        'Kurt Uy',
-        'Kody Uy',
-        'Kevin Real',
-        'Karl Real',
-        'Giovanni Mendoza',
-        'Kimpee Sta. Rufina',
-        'Angelo Torqueza',
-        'Jemil Alegre',
-        'Alexander Hadloc',
-        'Ahmir Caballero',
-        'Prince Cruz',
-        'Rasheed Sobrepeña',
-        'Emmanuel Espiritu',
-        'Michael Uy',
-        'Roland Berango',
-        'Hanz Chandler'
-      ]
-    },
-    candles: {
-      id: 'candles',
-      containerId: 'listCandles',
-      title: '18 Candles & Gifts',
-      tagline: 'The Guiding Lights & Warm Wishes',
-      names: [
-        'Lesly Piñonal',
-        'Katrine De Luna',
-        'Jerlen Buenzalida',
-        'Jeremy Isipin',
-        'Lerizel Martos',
-        'Mae Castillejos',
-        'Kashmire Clemente',
-        'Amber Castillano',
-        'Amber Timbang',
-        'Earl Ricofuerto',
-        'Aeyesha Ygrubay',
-        'Franzchesca Ramiscal',
-        'Jessica De Jesus',
-        'Regine Magallanes',
-        'Glendalyn Caoile',
-        'Ma. Shaina Uy',
-        'Queenie May Uy',
-        'Grace Caoile'
-      ]
-    },
-    blueBills: {
-      id: 'blueBills',
-      containerId: 'listBlueBills',
-      title: '18 Blue Bills',
-      tagline: 'Prosperity & Future Horizons',
-      names: [
-        'Maria Luz Avinado',
-        'Khaye Prodigo',
-        'Regen Sansolis',
-        'Zara Sangalan',
-        'Janine Retoma',
-        'Wilynne Sual',
-        'Raymund Nava',
-        'Heidi Aganinta',
-        'Ronnie Cabanting',
-        'Andrea Gonzales',
-        'Richard Solas',
-        'Susette Amora',
-        'Armina Buendicho',
-        'Gessa Dellomas',
-        'Maricel Tangalin',
-        'Rose Marie Uy',
-        'Rosanna Real',
-        'Jeffril Alegre'
-      ]
-    },
-    shots: {
-      id: 'shots',
-      containerId: 'listShots',
-      title: '18 Shots',
-      tagline: 'Celebratory Cheers & Lasting Bonds',
-      names: [
-        'Katrine De Luna',
-        'Alexander Hadloc',
-        'Jerlen Buenzalida',
-        'Franzchesca Ramiscal',
-        'Kashmire Clemente',
-        'Rasheed Sobrepeña',
-        'Jeremy Isipin',
-        'Mae Castillejos',
-        'Amber Timbang',
-        'Raniel Villamor',
-        'Angelo Torqueza',
-        'Kimpee Sta. Rufina',
-        'Maria Luz Avinado',
-        'Rico Romero',
-        'Wilynn Sual',
-        'Kody Uy',
-        'Karl Real',
-        'Queenie May Uy'
-      ]
-    }
-  };
+  const TRADITIONS_REGISTRY = CONFIG.traditions || {};
 
   /**
    * Validate that all traditions contain exactly 18 honorees
@@ -652,59 +644,9 @@
 
   /* ------------------------------------------------------------------------
      PHASE 4: ROYAL ATTIRE, COLOR PALETTES & GALLERIES CONFIGURATION
-     Sections:
-       - Royal Attire (18th Roses + Guests) (Pages 4 & 5 of PDF)
-       - Gift Guide (Page 5 of PDF)
-       - Important Reminders (Page 6 of PDF)
+     Loaded from centralized configuration (js/config.js)
      ------------------------------------------------------------------------ */
-  const ATTIRE_CONFIG = {
-    roses: {
-      id: 'roses',
-      swatchesContainerId: 'swatchesRoses',
-      galleryContainerId: 'galleryRoses',
-      title: 'For the 18th Roses',
-      role: "Formal Men's Royal Attire Inspiration",
-      colors: [
-        { name: 'Navy Blue', hex: '#142247', isLight: false, matches: [0] },
-        { name: 'Black', hex: '#010101', isLight: false, matches: [2, 4] },
-        { name: 'White (Inner)', hex: '#FDFDFD', isLight: true, note: 'Inner Shirt', matches: [0, 2, 3] },
-        { name: 'Brown', hex: '#4A2711', isLight: false, matches: [3] },
-        { name: 'Dark Grey', hex: '#6C6D72', isLight: false, matches: [1] }
-      ],
-      outfits: [
-        { src: 'assets/attire/attire-men-1.png', alt: "Men's Formal Royal Tuxedo Inspiration 1" },
-        { src: 'assets/attire/attire-men-2.png', alt: "Men's Formal Royal Tuxedo Inspiration 2" },
-        { src: 'assets/attire/attire-men-3.png', alt: "Men's Formal Royal Tuxedo Inspiration 3" },
-        { src: 'assets/attire/attire-men-4.png', alt: "Men's Formal Royal Tuxedo Inspiration 4" },
-        { src: 'assets/attire/attire-men-5.png', alt: "Men's Formal Royal Tuxedo Inspiration 5" }
-      ]
-    },
-    guests: {
-      id: 'guests',
-      swatchesContainerId: 'swatchesGuests',
-      galleryContainerId: 'galleryGuests',
-      title: 'For the Guests',
-      role: "Women's Elegant Modern Royal Formalwear & Gowns",
-      // Configurable palette: allows toggling colors or adding new ones
-      colors: [
-        { name: 'Ivory', hex: '#FFF5DC', isLight: true, enabled: true, matches: [1, 4] },
-        { name: 'Khaki', hex: '#C6B69C', isLight: true, enabled: true, matches: [0] },
-        { name: 'Plum', hex: '#58233E', isLight: false, enabled: true, matches: [5] },
-        { name: 'Brown', hex: '#361F11', isLight: false, enabled: true, matches: [4] },
-        { name: 'Rust', hex: '#BE4B0C', isLight: false, enabled: true, matches: [3] },
-        // Mustard Yellow included from PDF reference; configurable via enabled flag
-        { name: 'Mustard Yellow', hex: '#E3AF01', isLight: false, enabled: true, note: 'PDF Reference Palette', matches: [2] }
-      ],
-      outfits: [
-        { src: 'assets/attire/attire-women-1.png', alt: "Women's Royal Formal Gown Inspiration 1" },
-        { src: 'assets/attire/attire-women-2.png', alt: "Women's Royal Formal Gown Inspiration 2" },
-        { src: 'assets/attire/attire-women-3.png', alt: "Women's Royal Formal Gown Inspiration 3" },
-        { src: 'assets/attire/attire-women-4.png', alt: "Women's Royal Formal Gown Inspiration 4" },
-        { src: 'assets/attire/attire-women-5.png', alt: "Women's Royal Formal Gown Inspiration 5" },
-        { src: 'assets/attire/attire-women-6.png', alt: "Women's Royal Formal Gown Inspiration 6" }
-      ]
-    }
-  };
+  const ATTIRE_CONFIG = CONFIG.attire || {};
 
   /**
    * Dynamically Populate Royal Attire Swatches & Gallery Cards with Interactive Color Selection
@@ -898,16 +840,12 @@
    *
    * Example of a valid published link: "https://jennina18thdebut.zite.site"
    */
-  const RSVP_URL = "https://3gtkwbxbwf.zite.so";
+  const RSVP_URL = typeof RSVP_CFG.url === 'string' ? RSVP_CFG.url : "";
 
   /**
-   * Optional Facebook Messenger RSVP Configuration
-   * ----------------------------------------------
-   * If the celebrant wants guests to reply via Messenger, paste the link below:
-   * Example: "https://m.me/jennina.debut"
-   * If left empty, the Messenger RSVP button remains safely hidden.
+   * Optional Facebook Messenger RSVP Configuration (loaded from js/config.js)
    */
-  const MESSENGER_URL = "";
+  const MESSENGER_URL = typeof RSVP_CFG.messengerUrl === 'string' ? RSVP_CFG.messengerUrl : "";
 
   /**
    * Detects whether a given URL is an internal Zite editor/admin link
@@ -950,7 +888,7 @@
       btnZite.rel = "noopener noreferrer";
       btnZite.classList.remove('btn-disabled');
       btnZite.removeAttribute('aria-disabled');
-      btnZite.setAttribute('title', 'Open official Zite RSVP form in a new tab');
+      btnZite.setAttribute('title', 'Open the official RSVP form in a new tab');
       if (lblZite) lblZite.textContent = "Confirm Your Attendance";
 
       if (statusNote) {
@@ -1017,20 +955,28 @@
 
   /* ------------------------------------------------------------------------
      PHASE 6: ROYAL BACKGROUND MUSIC CONTROLLER
-     Track: "Waltz No. 2" by Dmitri Shostakovich
-     Path: assets/audio/waltz-no-2.mp3
+     Loaded from centralized configuration (js/config.js)
      ------------------------------------------------------------------------ */
   const bgMusic = document.getElementById('bgMusic');
   const musicToggleBtn = document.getElementById('musicToggleBtn');
+  const MUSIC_TITLE = MUSIC_CFG.title || 'Background Music';
+  const MUSIC_VOLUME = typeof MUSIC_CFG.volume === 'number' ? MUSIC_CFG.volume : 1.0;
   let isMusicPlaying = false;
   let userManuallyPaused = false;
 
   function initBackgroundMusic() {
     if (!bgMusic || !musicToggleBtn) return;
 
-    // Set default volume to 100% for clear audibility on mobile phone speakers and desktop
-    bgMusic.volume = 1.0;
-    bgMusic.loop = true;
+    if (MUSIC_CFG.src && bgMusic.getAttribute('src') !== MUSIC_CFG.src) {
+      bgMusic.setAttribute('src', MUSIC_CFG.src);
+      const sourceEl = bgMusic.querySelector('source');
+      if (sourceEl) sourceEl.setAttribute('src', MUSIC_CFG.src);
+      bgMusic.load();
+    }
+
+    // Set configured volume and loop
+    bgMusic.volume = MUSIC_VOLUME;
+    bgMusic.loop = MUSIC_CFG.loop !== false;
 
     // Synchronize button UI with audio element state
     bgMusic.addEventListener('play', () => {
@@ -1152,13 +1098,13 @@
     if (playing) {
       musicToggleBtn.classList.add('is-playing');
       musicToggleBtn.setAttribute('aria-pressed', 'true');
-      musicToggleBtn.setAttribute('title', 'Pause background music (Waltz No. 2 by Dmitri Shostakovich)');
-      musicToggleBtn.setAttribute('aria-label', 'Pause background music (Waltz No. 2 by Dmitri Shostakovich)');
+      musicToggleBtn.setAttribute('title', `Pause background music (${MUSIC_TITLE})`);
+      musicToggleBtn.setAttribute('aria-label', `Pause background music (${MUSIC_TITLE})`);
     } else {
       musicToggleBtn.classList.remove('is-playing');
       musicToggleBtn.setAttribute('aria-pressed', 'false');
-      musicToggleBtn.setAttribute('title', 'Play background music (Waltz No. 2 by Dmitri Shostakovich)');
-      musicToggleBtn.setAttribute('aria-label', 'Play background music (Waltz No. 2 by Dmitri Shostakovich)');
+      musicToggleBtn.setAttribute('title', `Play background music (${MUSIC_TITLE})`);
+      musicToggleBtn.setAttribute('aria-label', `Play background music (${MUSIC_TITLE})`);
     }
   }
 
@@ -1208,6 +1154,7 @@
   }
 
   // Initialize Dynamic Elements
+  applyEventConfig();
   populateTraditionLists();
   initMobileTraditionTabs();
   populateAttireSection();

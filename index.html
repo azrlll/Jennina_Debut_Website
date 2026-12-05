@@ -249,14 +249,14 @@
             <p class="section-lead-text">The Special Occasion Will Be Held On</p>
 
             <!-- Task Requirement: FEBRUARY 5, 2027 | FRIDAY | 4:30 PM -->
-            <div class="save-date-hero-block" aria-label="Celebration date: February 5, 2027, Friday, 4:30 PM">
+            <div class="save-date-hero-block" id="saveDateHeroBlock" aria-label="Celebration date: February 5, 2027, Friday, 4:30 PM">
               <div class="save-date-badge">
-                <span class="save-date-full">FEBRUARY 5, 2027</span>
+                <span class="save-date-full" id="saveDateFull">FEBRUARY 5, 2027</span>
               </div>
               <div class="save-date-subrow">
-                <span class="save-date-day">FRIDAY</span>
+                <span class="save-date-day" id="saveDateDay">FRIDAY</span>
                 <span class="save-date-dot" aria-hidden="true">✦</span>
-                <span class="save-date-time">4:30 PM</span>
+                <span class="save-date-time" id="saveDateTime">4:30 PM</span>
               </div>
             </div>
 
@@ -339,8 +339,8 @@
               <p class="arrived-subtitle">Welcome to Jennina's 18th Birthday Debut</p>
             </div>
 
-            <p class="countdown-target-caption">
-              Target: February 5, 2027 at 4:30 PM • Asia/Manila (UTC+08:00)
+            <p class="countdown-target-caption" id="countdownTargetCaption">
+              February 5, 2027 • 4:30 PM (Philippine Time)
             </p>
           </div>
 
@@ -370,8 +370,8 @@
 
           <div class="section-card-content calendar-card-content">
             <header class="calendar-header">
-              <span class="calendar-year-label">2027</span>
-              <h2 class="section-title calendar-month-title">February</h2>
+              <span class="calendar-year-label" id="calendarYearLabel">2027</span>
+              <h2 class="section-title calendar-month-title" id="calendarMonthTitle">February</h2>
               <p class="calendar-subtitle">Mark Your Calendar for Jennina's Debut</p>
             </header>
 
@@ -456,7 +456,7 @@
           <!-- Calendar Footer Caption -->
           <footer class="calendar-footer-legend">
             <span class="legend-gem-dot" aria-hidden="true">💎</span>
-            <span class="legend-text">Friday, February 5 • Jennina's 18th Birthday Celebration</span>
+            <span class="legend-text" id="calendarLegendText">Friday, February 5 • Jennina's 18th Birthday Celebration</span>
           </footer>
 
           </div>
@@ -491,8 +491,8 @@
               
               <!-- Required Display: Stalla Suites Events Places & Pandora Hall -->
               <div class="venue-name-group">
-                <h3 class="venue-primary-name">Stalla Suites Events Places</h3>
-                <p class="venue-hall-name">Pandora Hall</p>
+                <h3 class="venue-primary-name" id="venueName">Stalla Suites Events Places</h3>
+                <p class="venue-hall-name" id="venueHall">Pandora Hall</p>
               </div>
 
               <div class="venue-divider-ornament" aria-hidden="true">❦</div>
@@ -500,7 +500,7 @@
               <!-- Required Display Address -->
               <div class="venue-address-block">
                 <span class="address-label">ADDRESS</span>
-                <address class="venue-full-address">
+                <address class="venue-full-address" id="venueAddress">
                   1008 Quezon Avenue, Paligsahan,<br>
                   Diliman, Quezon City, 1003 Metro Manila
                 </address>
@@ -509,7 +509,7 @@
               <!-- Required Display Landmark -->
               <div class="venue-landmark-block">
                 <span class="landmark-badge">LANDMARK</span>
-                <p class="venue-landmark-text">
+                <p class="venue-landmark-text" id="venueLandmark">
                   Beside Classique Bar & Spa, in front of Fisher Mall.
                 </p>
               </div>
@@ -1006,7 +1006,7 @@
               <div class="reminder-card-item">
                 <div class="triad-icon-wrap" aria-hidden="true">⏳</div>
                 <h4 class="triad-item-title">Punctuality</h4>
-                <p class="triad-item-desc">Kindly arrive before 4:30 PM for registration &amp; seating.</p>
+                <p class="triad-item-desc" id="reminderPunctualityDesc">Kindly arrive before 4:30 PM for registration &amp; seating.</p>
               </div>
 
               <div class="reminder-card-item">
@@ -1064,34 +1064,34 @@
             <div class="rsvp-body-content">
               
               <!-- Required Message -->
-              <p class="rsvp-main-message">
+              <p class="rsvp-main-message" id="rsvpMainMessage">
                 We have reserved seats for you. Hope to see you on my birthday. Kindly confirm on or before January 15, 2027 by replying through Messenger or our website.
               </p>
 
               <!-- Required RSVP Deadline Display -->
               <div class="rsvp-deadline-badge">
                 <span class="deadline-icon" aria-hidden="true">📅</span>
-                <span class="deadline-text">Kindly Confirm on or Before January 15, 2027</span>
+                <span class="deadline-text" id="rsvpDeadlineText">Kindly Confirm on or Before January 15, 2027</span>
               </div>
 
               <!-- Required Important Notice: NO RSVP, NO SEAT -->
               <div class="rsvp-notice-box" role="note" aria-label="Important RSVP Policy">
                 <div class="notice-border-glow"></div>
                 <span class="notice-icon" aria-hidden="true">⚠️</span>
-                <span class="notice-text">NO RSVP, NO SEAT</span>
+                <span class="notice-text" id="rsvpPolicyNotice">NO RSVP, NO SEAT</span>
               </div>
 
               <!-- RSVP Actions & Buttons Container -->
               <div class="rsvp-actions-group">
                 
-                <!-- Primary Zite RSVP Button -->
+                <!-- Primary RSVP Button -->
                 <a href="https://3gtkwbxbwf.zite.so" 
                    target="_blank" 
                    rel="noopener noreferrer"
                    class="btn-royal-rsvp btn-rsvp-primary" 
                    id="btnZiteRsvp" 
                    role="button"
-                   aria-label="Confirm Your Attendance on Zite RSVP"
+                   aria-label="Confirm Your Attendance"
                    tabindex="0">
                   <span class="btn-rsvp-icon" aria-hidden="true">👑</span>
                   <span class="btn-rsvp-label" id="lblZiteRsvp">Confirm Your Attendance</span>
@@ -1137,8 +1137,8 @@
         <div class="footer-crest" aria-hidden="true">
           <img src="assets/decorations/royal-crown.png" alt="" class="footer-crown-img">
         </div>
-        <p class="footer-monogram">JENNINA • A DECADE AND EIGHT</p>
-        <p class="footer-tagline">February 5, 2027 • An Enchanted Royal Debut</p>
+        <p class="footer-monogram" id="footerMonogram">JENNINA • A DECADE AND EIGHT</p>
+        <p class="footer-tagline" id="footerTagline">February 5, 2027 • An Enchanted Royal Debut</p>
       </footer>
 
     </section>
@@ -1178,7 +1178,8 @@
       </div>
     </main>
 
-  <!-- Core JavaScript -->
+  <!-- Centralized Event Configuration & Core JavaScript -->
+  <script src="js/config.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

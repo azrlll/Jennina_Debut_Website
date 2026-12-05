@@ -87,7 +87,12 @@ with sync_playwright() as p:
     assert page.is_visible("text=HOURS"), "Section 2: 'HOURS' missing"
     assert page.is_visible("text=MINUTES"), "Section 2: 'MINUTES' missing"
     assert page.is_visible("text=SECONDS"), "Section 2: 'SECONDS' missing"
-    print("  [PASS] Section 2 (Live Countdown) verified")
+    caption_text = page.locator("#countdownTargetCaption").inner_text()
+    assert "February 5, 2027" in caption_text and "4:30 PM" in caption_text and "Philippine Time" in caption_text, f"Unexpected countdown caption: {caption_text}"
+    assert "Target:" not in caption_text and "UTC" not in caption_text, f"Technical jargon still in countdown caption: {caption_text}"
+    has_config = page.evaluate("() => Boolean(window.DEBUT_CONFIG && window.DEBUT_CONFIG.event && window.DEBUT_CONFIG.traditions)")
+    assert has_config, "Centralized window.DEBUT_CONFIG not loaded"
+    print("  [PASS] Section 2 (Live Countdown & Guest-Friendly Caption from Config) verified")
 
     # Phase 2 - Section 3: February 2027 Calendar
     print("\n--- Testing Phase 2 Section 3: February 2027 Calendar ---")
