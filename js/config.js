@@ -80,7 +80,7 @@ window.DEBUT_CONFIG = {
     candles: {
       id: 'candles',
       containerId: 'listCandles',
-      title: '18 Candles & Gifts',
+      title: '18 Candles & Treasures',
       tagline: 'The Guiding Lights & Warm Wishes',
       names: [
         'Lesly Piñonal',
@@ -100,7 +100,7 @@ window.DEBUT_CONFIG = {
         'Glendalyn Caoile',
         'Ma. Shaina Uy',
         'Queenie May Uy',
-        'Grace Caoile'
+        'Maria Lucila Avinado'
       ]
     },
     blueBills: {

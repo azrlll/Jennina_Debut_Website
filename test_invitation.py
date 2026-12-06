@@ -116,17 +116,19 @@ with sync_playwright() as p:
     assert page.is_visible("#btnViewLocation"), "View Location button missing"
     print("  [PASS] Section 4 (The Royal Venue & View Location Button) verified")
 
-    # Phase 3 - Section 1: 18 Roses + 18 Candles & Gifts
-    print("\n--- Testing Phase 3 Section 1: 18 Roses + 18 Candles & Gifts ---")
+    # Phase 3 - Section 1: 18 Roses + 18 Candles & Treasures
+    print("\n--- Testing Phase 3 Section 1: 18 Roses + 18 Candles & Treasures ---")
     tsec1 = page.locator("#traditionsSection1")
     tsec1.scroll_into_view_if_needed()
     page.wait_for_timeout(400)
     assert page.locator("#listRoses .entourage-item").count() == 18, "Expected 18 Roses"
-    assert page.locator("#listCandles .entourage-item").count() == 18, "Expected 18 Candles"
-    # Verify updated 15th and 18th candles & gifts recipients
-    assert page.locator("#listCandles .entourage-item:nth-child(15) .entourage-name").inner_text() == "Glendalyn Caoile", "15th candles and gifts must be Glendalyn Caoile"
-    assert page.locator("#listCandles .entourage-item:nth-child(18) .entourage-name").inner_text() == "Grace Caoile", "18th gift must be Grace Caoile"
-    print("  [PASS] Phase 3 Section 1 verified (including 15th: Glendalyn Caoile, 18th: Grace Caoile)")
+    assert page.locator("#listCandles .entourage-item").count() == 18, "Expected 18 Candles & Treasures"
+    assert page.locator("#panelCandles .panel-title").inner_text().strip().upper() == "18 CANDLES & TREASURES", "Panel title must be '18 Candles & Treasures'"
+    assert page.locator("#tabCandles .tab-label").text_content().strip() == "18 Candles & Treasures", "Tab label must be '18 Candles & Treasures'"
+    # Verify updated 15th and 18th candles & treasures recipients
+    assert page.locator("#listCandles .entourage-item:nth-child(15) .entourage-name").inner_text() == "Glendalyn Caoile", "15th candles and treasures must be Glendalyn Caoile"
+    assert page.locator("#listCandles .entourage-item:nth-child(18) .entourage-name").inner_text() == "Maria Lucila Avinado", "18th treasure must be Maria Lucila Avinado"
+    print("  [PASS] Phase 3 Section 1 verified (18 Candles & Treasures, 15th: Glendalyn Caoile, 18th: Maria Lucila Avinado)")
 
     # Phase 3 - Section 2: 18 Blue Bills + 18 Shots
     print("\n--- Testing Phase 3 Section 2: 18 Blue Bills + 18 Shots ---")
@@ -518,8 +520,10 @@ with sync_playwright() as p:
     rm_context = browser.new_context(viewport={'width': 1280, 'height': 850}, reduced_motion='reduce')
     rm_page = rm_context.new_page()
     rm_page.goto(f'http://localhost:{PORT}/index.html')
-    rm_page.click("#scrollTrigger")
+    rm_page.wait_for_load_state('domcontentloaded')
     rm_page.wait_for_timeout(300)
+    rm_page.click("#scrollTrigger")
+    rm_page.wait_for_timeout(500)
     assert rm_page.is_visible("#attireSection"), "Reduced motion Attire section failed"
     assert rm_page.is_visible("#giftGuideSection"), "Reduced motion Gift Guide failed"
     assert rm_page.is_visible("#remindersSection"), "Reduced motion Reminders failed"
